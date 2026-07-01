@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Summary: Markdown In, HTML Out</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Grid Layout for Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #0f172a;
+            font-size: 1.25rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .badge-in { background-color: #dbeafe; color: #1e40af; }
+        .badge-out { background-color: #dcfce7; color: #166534; }
+        .badge-core { background-color: #f3e8ff; color: #6b21a8; }
+
+        /* Pop-up Modal Box Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 16px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-light);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .close-btn:hover {
+            color: var(--text);
+        }
+
+        .modal h2 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+
+        .modal ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        .modal li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Markdown In, HTML Out</h1>
+            <p class="subtitle">Core Concepts Architecture Summary</p>
+            <p><small><em>Click any card to reveal deeper power-user concepts</em></small></p>
+        </header>
+
+        <!-- Interactive Concept Grid -->
+        <div class="grid">
+            
+            <!-- Card 1 -->
+            <div class="card" onclick="openModal('modal-asymmetry')">
+                <span class="badge badge-core">Core Rule</span>
+                <h3>The Asymmetry Principle</h3>
+                <p>Why we write to AI with one language but demand responses in a completely different format.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" onclick="openModal('modal-markdown')">
+                <span class="badge badge-in">Writing Layer</span>
+                <h3>Markdown Input Structure</h3>
+                <p>The 5 absolute essential text rules that leave AI agents zero room to guess your true intent.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" onclick="openModal('modal-html')">
+                <span class="badge badge-out">Reading Layer</span>
+                <h3>HTML Output Rules</h3>
+                <p>How to brief an AI for rich layout, interactivity, and shareable components without writing any code.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card" onclick="openModal('modal-validation')">
+                <span class="badge badge-core">Workflow</span>
+                <h3>Spec Verification Loop</h3>
+                <p>The precise execution technique to force AI to review, check, and attack your brief before building.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modals (Pop-up Content) -->
+
+    <!-- Modal 1 -->
+    <div id="modal-asymmetry" class="modal" onclick="closeModal(event, 'modal-asymmetry')">
+        <div class="modal-content">
+            <button class="close-btn" onclick="document.getElementById('modal-asymmetry').style.display='none'">&times;</button>
+            <h2>The Asymmetry Principle</h2>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 15px 0;">
+            <p><strong>Golden Rule:</strong> Always determine structure based on <em>who reads the content last</em>.</p>
+            <ul>
+                <li><strong>Human Reads Last:</strong> Use <strong>HTML</strong>. Long Markdown prints text walls that humans pass over. HTML adds density, navigation tabs, colors, and layouts.</li>
+                <li><strong>AI Reads Last:</strong> Use <strong>Markdown</strong>. HTML code adds unneeded token bloat and formatting clutter for subsequent LLM processing sessions.</li>
+                <li><strong>Asymmetry Workflow:</strong> You provide clear specifications in Markdown -> The agent generates highly readable, interactive user layouts via HTML files or artifacts.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div id="modal-markdown" class="modal" onclick="closeModal(event, 'modal-markdown')">
+        <div class="modal-content">
+            <button class="close-btn" onclick="document.getElementById('modal-markdown').style.display='none'">&times;</button>
+            <h2>Markdown Input Structure</h2>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 15px 0;">
+            <ul>
+                <li><strong>Headings (#):</strong> Dictate strict informational hierarchy. Never skip levels. Make headings clear claims containing direct constraints instead of basic labels.</li>
+                <li><strong>Lists:</strong> Use bullets (<code>-</code>) for unordered collections/requirements. Use numbers (<code>1.</code>) for strict serial workflows where sequence logic matters.</li>
+                <li><strong>Code Fences (```):</strong> Wraps literal sample rows or raw errors to declare them as static data assets rather than system instructions.</li>
+                <li><strong>Links:</strong> Allows live agents to fetch ground-truth resource pages instead of relying on outdated memory cutoffs.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div id="modal-html" class="modal" onclick="closeModal(event, 'modal-html')">
+        <div class="modal-content">
+            <button class="close-btn" onclick="document.getElementById('modal-html').style.display='none'">&times;</button>
+            <h2>HTML Output Rules</h2>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 15px 0;">
+            <p>You don't write the HTML tags yourself—you write a clean <strong>component brief</strong> asking for them:</p>
+            <ul>
+                <li><strong>Target Audience:</strong> Tell the AI exactly who reads it and on what physical screen size (e.g., "for clients reading on mobile").</li>
+                <li><strong>Asset Content:</strong> Call out explicit components like tables, KPI blocks, or structured interactive summaries.</li>
+                <li><strong>Interactivity:</strong> Request interactive layout features like view toggles, data grids, tabs, or sliders where appropriate.</li>
+                <li><strong>Bandwidth Constraints:</strong> For performance optimization, request single-file layouts with zero external web fonts or large library bloat.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal 4 -->
+    <div id="modal-validation" class="modal" onclick="closeModal(event, 'modal-validation')">
+        <div class="modal-content">
+            <button class="close-btn" onclick="document.getElementById('modal-validation').style.display='none'">&times;</button>
+            <h2>Spec Verification Loop</h2>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 15px 0;">
+            <p><strong>Spec-Driven Development:</strong> In agentic workflows, your specification document <em>is</em> the engineering work. Do not execute a prompt instantly.</p>
+            <p>Run the validation prompt pattern first:</p>
+            <blockquote style="background: #f1f5f9; padding: 12px; border-left: 4px solid var(--primary); margin: 10px 0; font-size: 0.9rem; border-radius: 4px;">
+                "Review this spec. List every structural ambiguity or missing constraint. Grade it out of 10 on clarity, and suggest the single most impactful fix."
+            </blockquote>
+            <p>Fixing one line in a specification takes minutes; debugging broken agent output later takes hours.</p>
+        </div>
+    </div>
+
+    <!-- Pop-up Scripting Logic -->
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(event, id) {
+            // Closes modal only if clicking the background overlay
+            if (event.target.id === id) {
+                document.getElementById(id).style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
